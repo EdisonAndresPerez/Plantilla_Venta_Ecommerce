@@ -14,8 +14,9 @@ export const useProductFilters = () => {
       ? currentsizes.filter((s) => s !== sizeId)
       : [...currentsizes, sizeId];
     
-    // Purgar búsqueda
+    // Purgar búsqueda y página
     searchParams.delete("search");
+    searchParams.delete("page");
     
     if (newSizes.length > 0) {
       searchParams.set("sizes", newSizes.join(","));
@@ -27,8 +28,9 @@ export const useProductFilters = () => {
 
   // Setear precio
   const setPrice = (newPrice: string) => {
-    // Purgar búsqueda
+    // Purgar búsqueda y página
     searchParams.delete("search");
+    searchParams.delete("page");
     searchParams.set("price", newPrice);
     setSearchParams(searchParams);
   };
@@ -42,13 +44,14 @@ export const useProductFilters = () => {
       newParams.set("search", newSearch.trim());
     }
     
-    // Setear los nuevos params (esto elimina sizes y price)
+    // Setear los nuevos params (esto elimina sizes y price, y no incluye page)
     setSearchParams(newParams);
   };
 
   // Limpiar búsqueda (volver a filtros)
   const clearSearch = () => {
     searchParams.delete("search");
+    searchParams.delete("page");
     setSearchParams(searchParams);
   };
 
