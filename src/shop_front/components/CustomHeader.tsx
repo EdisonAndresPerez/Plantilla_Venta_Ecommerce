@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { CustomLogo } from "./CustomLogo";
 import { useStoreAuth } from "@/auth/store/auth.store";
 import { useFavoritesStore } from "@/shop_front/store/favorites.store";
+import { useCartStore } from "@/shop_front/store/cart.store";
 
 
 export const CustomHeader = () => {
@@ -16,6 +17,11 @@ export const CustomHeader = () => {
   //console.log(user)
 
   const favoritesCount = useFavoritesStore((state) => state.favoriteIds.length);
+  const cartItemsCount = useCartStore((state) => state.getTotalItems());
+  const cartCount = authStatus === "authenticated" ? cartItemsCount : 0;
+
+
+
   const { currentSearch, setSearch } = useProductFilters();
   const [searchInput, setSearchInput] = useState(currentSearch);
   const { pathname } = useLocation();
@@ -170,9 +176,16 @@ export const CustomHeader = () => {
                   className="relative button-gradient rounded-full h-10 w-10 sm:h-11 sm:w-11 cursor-pointer transition-all duration-300 hover:shadow-lg hover:shadow-primary/20"
                 >
                   <ShoppingBag className="h-4 w-4 sm:h-5 sm:w-5" />
-                    {favoritesCount > 0 && (
-                    <span className="absolute -top-1 -right-1 h-5 w-5 sm:h-6 sm:w-6 rounded-full  bg-yellow-500  text-white text-[10px] sm:text-xs font-bold flex items-center justify-center shadow-lg animate-bounce">
-                        {favoritesCount}
+                
+                  {favoritesCount > 0 && (
+                    <span className="absolute -top-1 -left-1 h-5 w-5 sm:h-6 sm:w-6 rounded-full bg-yellow-500 text-white text-[10px] sm:text-xs font-bold flex items-center justify-center shadow-lg animate-bounce">
+                      {favoritesCount}
+                    </span>
+                  )}
+
+                  {cartCount > 0 && (
+                    <span className="absolute -top-1 -right-1 h-5 w-5 sm:h-6 sm:w-6 rounded-full bg-green-500 text-white text-[10px] sm:text-xs font-bold flex items-center justify-center shadow-lg animate-bounce">
+                      {cartCount}
                     </span>
                   )}
                 </Button>

@@ -5,6 +5,7 @@ import { checkAuthAction } from "../actions/check-auth.action";
 import { registerAction } from "../actions/register.action";
 import { auth } from "@/firebase/config";
 import { signOut } from "firebase/auth";
+import { useCartStore } from "@/shop_front/store/cart.store";
 
 type authStatus = "authenticated" | "not-authenticated" | "checking";
 
@@ -83,6 +84,7 @@ export const useStoreAuth = create<authStore>()((set, get) => ({
     localStorage.removeItem("firebase_token");
     localStorage.removeItem("firebase_user");
     signOut(auth).catch((error) => console.error("Firebase signout error:", error));
+    useCartStore.getState().clearCart();
     set({ user: null, token: null, authStatus: "not-authenticated" });
   },
 
