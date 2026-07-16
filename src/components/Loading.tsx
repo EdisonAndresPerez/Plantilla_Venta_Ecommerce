@@ -16,7 +16,7 @@ export const Loading = () => {
           </div>
         </div>
         
-        <p className="text-sm text-muted-foreground animate-pulse">Cargando...</p>
+        <p className="text-sm text-muted-foreground animate-pulse">Cargando.....</p>
       </div>
     </div>
   );
