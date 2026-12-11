@@ -36,6 +36,9 @@ const HeaderSearch = ({ variant, onSearch }: HeaderSearchProps) => {
     onSearch?.();
   };
 
+
+
+
   if (variant === "mobile") {
     return (
       <form className="relative" onSubmit={handleSearchSubmit}>
