@@ -154,21 +154,7 @@ export const CustomHeader = () => {
                   </Link>
                 ) : (
                   <>
-                    <Link to="/orders" onClick={() => setMobileMenuOpen(false)}>
-                      <Button variant="outline" className="w-full cursor-pointer">
-                        Mis Órdenes
-                      </Button>
-                    </Link>
-                    <Button
-                      variant="default"
-                      className="w-full cursor-pointer"
-                      onClick={() => {
-                        logout();
-                        setMobileMenuOpen(false);
-                      }}
-                    >
-                      Cerrar Sesión
-                    </Button>
+                  
                   </>
                 )}
                 <Link to="/admin" onClick={() => setMobileMenuOpen(false)}>
