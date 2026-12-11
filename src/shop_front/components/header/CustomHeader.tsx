@@ -2,7 +2,6 @@ import { Menu, Search, ShoppingBag, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { Link, useLocation } from "react-router";
-import { cn } from "@/lib/utils";
 import { CustomLogo } from "../CustomLogo";
 import { PromoBanner } from "../PromoBanner";
 import { useStoreAuth } from "@/auth/store/auth.store";
@@ -10,6 +9,8 @@ import { useFavoritesStore } from "@/shop_front/store/favorites.store";
 import { useCartStore } from "@/shop_front/store/cart.store";
 import HeaderDesktopNav from "./HeaderDesktopNav";
 import HeaderSearch from "./HeaderSearch";
+import MenuMovilEncabezado from "./MenuMovilEncabezado";
+import AccionesEscritorioEncabezado from "./AccionesEscritorioEncabezado";
 import { getNavLinks } from "./navLinks";
 
 export const CustomHeader = () => {
@@ -57,43 +58,11 @@ export const CustomHeader = () => {
                   <Search className="h-5 w-5" />
                 </Button>
 
-                <div className="hidden md:flex items-center gap-2">
-                  {authStatus === "not-authenticated" ? (
-                    <Link to="/auth/login">
-                      <Button
-                        variant="default"
-                        size="sm"
-                        className="cursor-pointer text-xs bg-yellow-500 hover:bg-amber-400 text-black font-semibold"
-                      >
-                        <span>Iniciar Sesión</span>
-                      </Button>
-                    </Link>
-                  ) : (
-                    <>
-                      <Link to="/orders">
-                        <Button variant="ghost" size="sm" className="cursor-pointer text-xs">
-                          Mis Órdenes
-                        </Button>
-                      </Link>
-                      <Button
-                        variant="default"
-                        size="sm"
-                        className="cursor-pointer text-xs"
-                        onClick={logout}
-                      >
-                        <span>Cerrar Sesión</span>
-                      </Button>
-                    </>
-                  )}
-
-                  {isAdmin() && (
-                    <Link to="/admin" className="hidden lg:inline-block">
-                      <Button variant="default" size="sm" className="cursor-pointer text-xs bg-yellow-500 hover:bg-amber-400 text-black font-semibold">
-                        Panel Administrativo
-                      </Button>
-                    </Link>
-                  )}
-                </div>
+                <AccionesEscritorioEncabezado
+                  estadoAuth={authStatus}
+                  esAdmin={isAdmin()}
+                  alCerrarSesion={logout}
+                />
 
                 <Link
                   to="/cart"
@@ -123,50 +92,14 @@ export const CustomHeader = () => {
         </div>
       </header>
 
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 top-[7.5rem] sm:top-32 z-40 md:hidden">
-          <div className="absolute inset-0 bg-black/50" onClick={() => setMobileMenuOpen(false)} />
-          <div className="relative bg-background border-b border-border shadow-lg">
-            <div className="p-4 border-b border-border md:hidden">
-              <HeaderSearch variant="mobile" onSearch={() => setMobileMenuOpen(false)} />
-            </div>
-            <nav className="container mx-auto px-4 py-4 space-y-1">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={cn(
-                    "block px-4 py-3 text-base font-medium rounded-lg transition-all duration-300",
-                    link.active ? "bg-primary/10 text-primary" : "hover:bg-primary/5",
-                  )}
-                >
-                  {link.label}
-                </Link>
-              ))}
-
-              <div className="pt-4 space-y-2 border-t border-border">
-                {authStatus === "not-authenticated" ? (
-                  <Link to="/auth/login" onClick={() => setMobileMenuOpen(false)}>
-                    <Button className="w-full cursor-pointer bg-yellow-500 hover:bg-amber-400 text-black font-semibold">
-                      Iniciar Sesión
-                    </Button>
-                  </Link>
-                ) : (
-                  <>
-                  
-                  </>
-                )}
-                <Link to="/admin" onClick={() => setMobileMenuOpen(false)}>
-                  <Button variant="outline" className="w-full cursor-pointer">
-                    Panel Administrativo
-                  </Button>
-                </Link>
-              </div>
-            </nav>
-          </div>
-        </div>
-      )}
+      <MenuMovilEncabezado
+        abierto={mobileMenuOpen}
+        alCerrar={() => setMobileMenuOpen(false)}
+        enlaces={navLinks}
+        estadoAuth={authStatus}
+        esAdmin={isAdmin()}
+        alCerrarSesion={logout}
+      />
     </>
   );
 };
