@@ -1,8 +1,6 @@
-import { Search, ShoppingBag, Menu, X } from "lucide-react";
+import { Menu, Search, ShoppingBag, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { useEffect, useState } from "react";
-import { useProductFilters } from "@/hooks/useProductFilters";
+import { useState } from "react";
 import { Link, useLocation } from "react-router";
 import { cn } from "@/lib/utils";
 import { CustomLogo } from "../CustomLogo";
@@ -11,6 +9,7 @@ import { useStoreAuth } from "@/auth/store/auth.store";
 import { useFavoritesStore } from "@/shop_front/store/favorites.store";
 import { useCartStore } from "@/shop_front/store/cart.store";
 import HeaderDesktopNav from "./HeaderDesktopNav";
+import HeaderSearch from "./HeaderSearch";
 import { getNavLinks } from "./navLinks";
 
 export const CustomHeader = () => {
@@ -20,33 +19,9 @@ export const CustomHeader = () => {
   const cartItemsCount = useCartStore((state) => state.getTotalItems());
   const cartCount = authStatus === "authenticated" ? cartItemsCount : 0;
 
-  const { currentSearch, setSearch } = useProductFilters();
-  const [searchInput, setSearchInput] = useState(currentSearch);
   const { pathname } = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navLinks = getNavLinks(pathname);
-
-  useEffect(() => {
-    setSearchInput(currentSearch);
-  }, [currentSearch]);
-
-  const scrollToProductsSection = () => {
-    setTimeout(() => {
-      const productsSection = document.getElementById("products-section");
-      if (!productsSection) {
-        return;
-      }
-      const yOffset = -80;
-      const y = productsSection.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: "smooth" });
-    }, 100);
-  };
-
-  const handleSearchSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setSearch(searchInput);
-    scrollToProductsSection();
-  };
 
   return (
     <>
@@ -71,17 +46,7 @@ export const CustomHeader = () => {
               <HeaderDesktopNav />
 
               <div className="flex items-center space-x-2 sm:space-x-3">
-                <div className="hidden md:flex items-center">
-                  <form className="relative group" onSubmit={handleSearchSubmit}>
-                    <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground group-focus-within:text-primary transition-colors" />
-                    <Input
-                      placeholder="Buscar productos..."
-                      className="pl-11 w-40 sm:w-48 xl:w-64 h-11 rounded-full border-2 border-transparent bg-muted/50 focus:border-primary focus:bg-white transition-all duration-300"
-                      value={searchInput}
-                      onChange={(e) => setSearchInput(e.target.value)}
-                    />
-                  </form>
-                </div>
+                <HeaderSearch variant="desktop" />
 
                 <Button
                   variant="ghost"
@@ -163,15 +128,7 @@ export const CustomHeader = () => {
           <div className="absolute inset-0 bg-black/50" onClick={() => setMobileMenuOpen(false)} />
           <div className="relative bg-background border-b border-border shadow-lg">
             <div className="p-4 border-b border-border md:hidden">
-              <form className="relative" onSubmit={(e) => { handleSearchSubmit(e); setMobileMenuOpen(false); }}>
-                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                <Input
-                  placeholder="Buscar productos..."
-                  className="pl-9 w-full h-10 rounded-full border-2 border-border bg-muted/50 focus:border-primary focus:bg-white transition-all"
-                  value={searchInput}
-                  onChange={(e) => setSearchInput(e.target.value)}
-                />
-              </form>
+              <HeaderSearch variant="mobile" onSearch={() => setMobileMenuOpen(false)} />
             </div>
             <nav className="container mx-auto px-4 py-4 space-y-1">
               {navLinks.map((link) => (
