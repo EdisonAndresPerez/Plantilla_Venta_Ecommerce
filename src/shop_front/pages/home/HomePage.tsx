@@ -24,8 +24,8 @@ export const HomePage = () => {
 
   return (
     <div className="min-h-screen">
+      
       <CustomJumbotron
-        badgeText="Moda urbana y exclusiva"
         title={{
           primary: "El estilo que hace",
           secondary: "que todos volteen.",
