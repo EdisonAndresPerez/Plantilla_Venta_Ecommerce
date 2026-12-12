@@ -1,5 +1,5 @@
 import { Outlet } from "react-router";
-import { CustomHeader } from "../components/header/CustomHeader";
+import { CustomHeader } from "../components/header/Header";
 import { CustomFooter } from "../components/CustomFooter";
 import { ScrollToTop } from "@/components/ScrollToTop";
 

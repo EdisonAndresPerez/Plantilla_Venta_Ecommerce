@@ -9,8 +9,8 @@ import { useFavoritesStore } from "@/shop_front/store/favorites.store";
 import { useCartStore } from "@/shop_front/store/cart.store";
 import HeaderDesktopNav from "./HeaderDesktopNav";
 import HeaderSearch from "./HeaderSearch";
-import MenuMovilEncabezado from "./MenuMovilEncabezado";
-import AccionesEscritorioEncabezado from "./AccionesEscritorioEncabezado";
+import MenuMovilEncabezado from "./HeaderMobileMenu";
+import AccionesEscritorioEncabezado from "./HeaderActions";
 import { getNavLinks } from "./navLinks";
 
 export const CustomHeader = () => {
