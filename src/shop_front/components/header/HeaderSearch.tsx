@@ -41,8 +41,7 @@ const HeaderSearch = ({ variant, onSearch }: HeaderSearchProps) => {
 
   if (variant === "mobile") {
     return (
-      <form className="relative" onSubmit={handleSearchSubmit}>
-        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+      <form className="relative pt-10" onSubmit={handleSearchSubmit}>
         <Input
           placeholder="Buscar productos..."
           className="pl-9 w-full h-10 rounded-full border-2 border-border bg-muted/50 focus:border-primary focus:bg-white transition-all"
