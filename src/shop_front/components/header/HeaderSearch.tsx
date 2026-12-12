@@ -24,7 +24,9 @@ const HeaderSearch = ({ variant, onSearch }: HeaderSearchProps) => {
       }
       const yOffset = -80;
       const y =
-        productsSection.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        productsSection.getBoundingClientRect().top +
+        window.pageYOffset +
+        yOffset;
       window.scrollTo({ top: y, behavior: "smooth" });
     }, 100);
   };
@@ -36,13 +38,9 @@ const HeaderSearch = ({ variant, onSearch }: HeaderSearchProps) => {
     onSearch?.();
   };
 
-
-
-
   if (variant === "mobile") {
     return (
-      <form className="relative" onSubmit={handleSearchSubmit}>
-        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+      <form className="relative pt-10" onSubmit={handleSearchSubmit}>
         <Input
           placeholder="Buscar productos..."
           className="pl-9 w-full h-10 rounded-full border-2 border-border bg-muted/50 focus:border-primary focus:bg-white transition-all"

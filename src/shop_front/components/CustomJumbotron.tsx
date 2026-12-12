@@ -98,7 +98,7 @@ export const CustomJumbotron = ({
               </span>
             </div>
 
-            {/* Derecha */}
+          
             <div className="flex items-center flex-wrap gap-y-1">
               {COMMITMENTS.map((item, index) => {
                 const Icon = item.icon;

@@ -18,6 +18,7 @@ export const CustomHeader = () => {
 
   const favoritesCount = useFavoritesStore((state) => state.favoriteIds.length);
   const cartItemsCount = useCartStore((state) => state.getTotalItems());
+
   const cartCount = authStatus === "authenticated" ? cartItemsCount : 0;
 
   const { pathname } = useLocation();
@@ -27,10 +28,13 @@ export const CustomHeader = () => {
   return (
     <>
       <header className="sticky top-0 z-50 w-full shadow-lg shadow-primary/5">
+
         <PromoBanner />
+
         <div className="glass-effect">
           <div className="container mx-auto px-4 lg:px-8">
             <div className="flex h-16 sm:h-18 items-center justify-between">
+              
               <Button
                 variant="ghost"
                 size="icon"
