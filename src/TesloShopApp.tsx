@@ -1,6 +1,6 @@
 import { RouterProvider } from "react-router-dom";
 import { AppRouter } from "./app.router";
-import { Toaster } from "@/components/ui/sonner";
+import { Toaster } from "@/shared/components/ui/sonner";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import {
   QueryClient,
@@ -8,8 +8,8 @@ import {
   useQuery,
 } from "@tanstack/react-query";
 import type { PropsWithChildren } from "react";
-import { Loading } from "./components/Loading";
-import { useStoreAuth } from "./auth/store/auth.store";
+import { Loading } from "./shared/components/Loading";
+import { useStoreAuth } from "./features/auth/store/auth.store";
 
 const queryClient = new QueryClient();
 
