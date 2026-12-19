@@ -2,7 +2,7 @@ import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 import { useProduct } from "@/features/admin/hooks/useProduct";
 import { Loading } from "@/shared/components/Loading";
-import { AdminProductForm } from "@/features/admin/components/AdminProductForm";
+import { AdminProductForm } from "@/features/admin/components/AdminProductForm/AdminProductForm";
 import type { Product } from "@/shared/interfaces/product.interface";
 
 export const AdminProductFormPage = () => {
