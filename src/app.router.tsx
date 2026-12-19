@@ -1,30 +1,30 @@
 import { lazy } from "react";
 
 import { createHashRouter, Navigate } from "react-router-dom";
-import { ShopLayout } from "./shop_front/layouts/ShopLayout";
-import { HomePage } from "./shop_front/pages/home/HomePage";
-import { ProductPage } from "./shop_front/pages/product/ProductPage";
-import { GenderPage } from "./shop_front/pages/gender/GenderPage";
-import LoginPage from "./auth/pages/login/LoginPage";
-import { RegisterPage } from "./auth/pages/register/RegisterPage";
+import { ShopLayout } from "./features/catalog/layouts/ShopLayout";
+import { HomePage } from "./features/catalog/pages/home/HomePage";
+import { ProductPage } from "./features/catalog/pages/product/ProductPage";
+import { GenderPage } from "./features/catalog/pages/gender/GenderPage";
+import LoginPage from "./features/auth/pages/login/LoginPage";
+import { RegisterPage } from "./features/auth/pages/register/RegisterPage";
 
-import { AdminProductFormPage } from "./admin/pages/product/AdminProductFormPage";
-import { AdminProductsListPage } from "./admin/pages/products/AdminProductsListPage";
-import { DashboardPage } from "./admin/pages/dashboard/DashboardPage";
-import { SmartRedirect } from "./components/SmartRedirect";
-import { AboutPage } from "./shop_front/pages/about/AboutPage";
-import { AdminAuthenticatedRoute,  NoAuthenticatedRoute, AuthenticatedRoute } from "./components/routes/ProtectedRoutes";
-import { CartPage } from "./shop_front/pages/cart/CartPage";
-import { CheckoutPage } from "./shop_front/pages/checkout/CheckoutPage";
-import { PaymentPage } from "./shop_front/pages/checkout/PaymentPage";
-import { OrderConfirmPage } from "./shop_front/pages/orders/OrderConfirmPage";
-import { OrdersListPage } from "./shop_front/pages/orders/OrdersListPage";
-
-
+import { AdminProductFormPage } from "./features/admin/pages/product/AdminProductFormPage";
+import { AdminProductsListPage } from "./features/admin/pages/products/AdminProductsListPage";
+import { DashboardPage } from "./features/admin/pages/dashboard/DashboardPage";
+import { SmartRedirect } from "./shared/components/SmartRedirect";
+import { AboutPage } from "./features/catalog/pages/about/AboutPage";
+import { AdminAuthenticatedRoute,  NoAuthenticatedRoute, AuthenticatedRoute } from "./shared/components/routes/ProtectedRoutes";
+import { CartPage } from "./features/cart/pages/cart/CartPage";
+import { CheckoutPage } from "./features/checkout/pages/checkout/CheckoutPage";
+import { PaymentPage } from "./features/checkout/pages/checkout/PaymentPage";
+import { OrderConfirmPage } from "./features/checkout/pages/orders/OrderConfirmPage";
+import { OrdersListPage } from "./features/checkout/pages/orders/OrdersListPage";
 
 
-const AuthLayoutLazy = lazy(() => import("./auth/layouts/AuthLayout"));
-const AdminLayoutLazy = lazy(() => import("./admin/layouts/AdminLayout"));
+
+
+const AuthLayoutLazy = lazy(() => import("./features/auth/layouts/AuthLayout"));
+const AdminLayoutLazy = lazy(() => import("./features/admin/layouts/AdminLayout"));
 
 
 
