@@ -45,19 +45,7 @@ El proyecto está construido utilizando herramientas de última generación en e
 
 ## 🏗️ Arquitectura y Estructura del Código
 
-La estructura de carpetas sigue un patrón de diseño modular agrupado por dominios lógicos y responsabilidades:
-
-```bash
-src/
-├── admin/               # Módulos y vistas administrativas (Dashboard, CRUD Productos, Formularios)
-├── api/                 # Configuración global de Axios e instancia del cliente HTTP para la API
-├── auth/                # Lógica de autenticación (Vistas de Login/Registro, Zustand store de auth y hooks)
-├── components/          # Componentes de diseño del sistema (Design System) y rutas protegidas (ProtectedRoutes)
-├── firebase/            # Configuración de inicialización del SDK de Firebase
-├── hooks/               # Custom hooks globales y hooks de filtros reutilizables
-├── interfaces/          # Definiciones estrictas de TypeScript para los tipos de datos del dominio
-├── lib/                 # Funciones de utilidad globales, formateadores de moneda y diseño responsivo
-└── shop_front/          # Páginas públicas (Home, catálogo, páginas de producto, favoritos, carrito y pagos)
+La estructura de carpetas sigue un patrón de 
 ```
 
 ---

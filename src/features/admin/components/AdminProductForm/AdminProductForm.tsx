@@ -1,9 +1,10 @@
 import { Button } from "@/shared/components/ui/button";
 import type { Product, Size } from "@/shared/interfaces/product.interface";
-import { X, SaveAll, Tag, Plus, Upload, AlertCircle } from "lucide-react";
+import { X, Tag, Plus, Upload, AlertCircle } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
+import ProductFormHeader from "./components/ProductFormHeader";
 
 interface Props {
   title: string;
@@ -116,32 +117,12 @@ export const AdminProductForm = ({
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
-      <div className="flex justify-between items-center">
-        <div>
-          <h1 className="font-mono text-2xl font-bold uppercase tracking-wider text-foreground sm:text-3xl">
-            {title}
-          </h1>
-          <p className="mt-1 font-mono text-sm text-muted-foreground">
-            {subTitle}
-          </p>
-        </div>
-        <div className="flex justify-end mb-10 gap-4">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => navigate("/admin/products")}
-            disabled={isPending}
-          >
-            <X className="w-4 h-4 mr-2" />
-            Cancelar
-          </Button>
-
-          <Button type="submit" disabled={isPending}>
-            <SaveAll className="w-4 h-4 mr-2" />
-            {isPending ? "Guardando..." : "Guardar cambios"}
-          </Button>
-        </div>
-      </div>
+      <ProductFormHeader
+        title={title}
+        subTitle={subTitle}
+        isPending={isPending}
+        onCancel={() => navigate("/admin/products")}
+      />
 
       {/* Banner de errores de validación */}
       {Object.keys(errors).length > 0 && (
@@ -579,7 +560,7 @@ export const AdminProductForm = ({
                       No hay nuevas imágenes
                     </p>
                   )}
-                </div>  
+                </div>
               </div>
             </div>
 
